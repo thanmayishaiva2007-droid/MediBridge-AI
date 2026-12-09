@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MediBridge AI{% endblock %} · MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">M<span>+</span></span>
+      <span><b>MediBridge</b><small>SUPPLY INTELLIGENCE</small></span>
+    </a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav-list">
+      <a class="nav-link {{ 'active' if active=='dashboard' }}" href="{{ url_for('dashboard') }}"><span>◫</span> Command Center</a>
+      <a class="nav-link {{ 'active' if active=='inventory' }}" href="{{ url_for('inventory') }}"><span>▦</span> Inventory Atlas</a>
+      <a class="nav-link {{ 'active' if active=='predictions' }}" href="{{ url_for('predictions') }}"><span>⌁</span> Forecast Lab</a>
+      <a class="nav-link {{ 'active' if active=='expiry' }}" href="{{ url_for('expiry') }}"><span>◷</span> Expiry Watch</a>
+      <a class="nav-link {{ 'active' if active=='redistribution' }}" href="{{ url_for('redistribution') }}"><span>⇄</span> Resource Exchange</a>
+      <a class="nav-link {{ 'active' if active=='procurement' }}" href="{{ url_for('procurement') }}"><span>＋</span> Procurement Studio</a>
+      <a class="nav-link {{ 'active' if active=='decisions' }}" href="{{ url_for('decisions_page') }}"><span>✧</span> AI Decision Center</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="network-card"><span class="pulse"></span><div><b>Demo network active</b><small>Simulated facility data</small></div></div>
+      <div class="profile"><div class="avatar">MA</div><div><b>Network Admin</b><small>Operations workspace</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">Healthcare Network <span>/</span> <b>{% block crumb %}Command Center{% endblock %}</b></div>
+      <div class="top-actions"><span class="live-indicator"><i></i> DEMO LIVE</span><div class="top-date" id="todayLabel"></div><div class="top-avatar">MA</div></div>
+    </header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer class="footer"><span>MEDIBRIDGE AI</span><span>Decision support prototype · Verify actions before execution</span></footer>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Inventory Atlas{% endblock %}{% block crumb %}Inventory Atlas{% endblock %}
+{% block content %}
+<div class="page-intro"><div><span class="eyebrow">THE STOCKROOM, CONNECTED</span><h1>Inventory <em>Atlas.</em></h1><p class="subhead">A network-wide view of medicine availability, facility by facility.</p></div><div class="intro-stamp">INVENTORY<br><b>EXPLORER</b></div></div>
+<section class="panel table-panel">
+ <form class="filter-bar" method="get"><div class="search-box"><span>⌕</span><input name="q" value="{{ query }}" placeholder="Search medicine or facility..."></div><select name="facility"><option value="">All facilities</option>{% for f in facilities %}<option value="{{ f }}" {% if selected==f %}selected{% endif %}>{{ f }}</option>{% endfor %}</select><button class="button button-dark">Apply filters</button><a class="button button-light" href="{{ url_for('inventory') }}">Reset</a></form>
+ <div class="table-scroll"><table><thead><tr><th>MEDICINE / CATEGORY</th><th>FACILITY</th><th>AVAILABLE</th><th>DAILY USE</th><th>DAYS LEFT</th><th>RISK LEVEL</th><th>BATCH EXPIRY</th></tr></thead><tbody>
+ {% for r in records %}<tr><td><div class="table-medicine"><span class="medicine-badge">{{ r.medicine[-1] }}</span><div><b>{{ r.medicine }}</b><small>{{ r.category }}</small></div></div></td><td>{{ r.facility }}<small class="cell-sub">{{ r.city }}</small></td><td><b>{{ r.quantity }}</b> <small>units</small></td><td>{{ r.daily_use|round(1) }} <small>/ day</small></td><td><b>{{ r.days_left }}</b> days</td><td><span class="risk-pill {{ r.risk|lower }}">{{ r.risk }}</span></td><td>{{ r.expiry_date }}</td></tr>{% else %}<tr><td colspan="7" class="empty-state">No inventory records match your filters.</td></tr>{% endfor %}
+ </tbody></table></div><div class="table-foot">Showing {{ records|length }} inventory records · Demo dataset</div>
+</section>
+{% endblock %}
